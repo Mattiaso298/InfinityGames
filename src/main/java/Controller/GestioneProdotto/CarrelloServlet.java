@@ -17,6 +17,7 @@ import java.util.Collection;
 
 @WebServlet("/Carrello")
 public class CarrelloServlet extends HttpServlet {
+    boolean isCartChanged = false;
 
     ArrayList<Prodotto> carrello = new ArrayList<Prodotto>();
 
@@ -63,25 +64,29 @@ public class CarrelloServlet extends HttpServlet {
                     throw new MyServletException("Id prodotto non valido");
                 }
                 Carrello.ProdottoQuantita prodQuant = carrello.get(prodId);
-                if (prodQuant != null) {
+
+                if (prodQuant != null ) {
+
                     prodQuant.setQuantita(prodQuant.getQuantita() + addNum);
                     if (utente != null) {
-                        CarrelloDAO.setQuantita(carrello, prodId, addNum);
+                        isCartChanged = true;
+                        CarrelloDAO.setQuantita(carrello, addNum, prodId);
                     }
 
                 } else {
                     Prodotto prodotto = prodottoDAO.doRetrieveById(prodId);
                     carrello.put(prodotto, addNum);
                     if (utente != null) {
+                        isCartChanged = true;
                         CarrelloDAO.doSave(carrello, prodotto, addNum);
 
                     }
-
                 }
+
             } else {
                 String removeNum = request.getParameter("removeNum");
                 if (removeNum != null) {
-                    int addNum ;
+                    int addNum;
                     try {
                         addNum = Integer.parseInt(removeNum);
 
@@ -90,35 +95,44 @@ public class CarrelloServlet extends HttpServlet {
                     }
                     Carrello.ProdottoQuantita prodQuant = carrello.get(prodId);
                     if (prodQuant != null) {
-                        prodQuant.setQuantita(prodQuant.getQuantita() - addNum);
-                        if (utente != null) {
-                            CarrelloDAO.removeQuantita(carrello, addNum, prodId);
+                        if (addNum > 0 && addNum <= prodQuant.getQuantita()) {
+                            prodQuant.setQuantita(prodQuant.getQuantita() - addNum);
+                            if (utente != null) {
+                                isCartChanged = true;
+                                CarrelloDAO.removeQuantita(carrello, addNum, prodId);
+                            }
                         }
-
                     }
-                    if (prodQuant.getQuantita() == 0) {
+
+                    if (prodQuant.getQuantita() <= 0) {
                         carrello.remove(prodQuant.getProdotto().getId());
                         if (utente != null) {
+                            isCartChanged = true;
                             CarrelloDAO.removeProdById(carrello, prodId);
                         }
-
                     }
                 }
             }
         }
+
         String all = request.getParameter("rimuovi-all");
         if (all != null) {
             Collection<Carrello.ProdottoQuantita> list = carrello.getProdotti();
             ArrayList<Carrello.ProdottoQuantita> lis = new ArrayList(list);
             if (utente != null) {
+                isCartChanged = true;
                 CarrelloDAO.doDeleteAll(carrello);
             }
             for (int i = 0; i < lis.size(); i++) {
                 carrello.remove(lis.get(i).getProdotto().getId());
             }
-
         }
-
+//        if(isCartChanged) { // se sono state gia' apportate delle modifiche nel carrello, quando ricarica la pagina mi resetta la servle, cosi' rimuove i getResponse in memoria, nel senso che altrimenti quando ricarico la pagina mi raddoppia la quantita' senza questo controllo
+//            isCartChanged = false;
+//            response.sendRedirect(request.getContextPath() + "/results/carrello.jsp");
+//            return;
+//        }
+//
 
         RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/results/carrello.jsp");
         dispatcher.forward(request, response);

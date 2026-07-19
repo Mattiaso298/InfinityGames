@@ -21,16 +21,16 @@
 
                 <ul class="list-unstyled">
                     <li>
-                        <a href="/InfinityGames/">Negozio</a>
+                        <a href="/InfinityGames/Negozio">Negozio</a>
+                    </li>
+<%--                    <li>--%>
+<%--                        <a href="/InfinityGames/Sconto">Sconti</a>--%>
+<%--                    </li>--%>
+                    <li>
+                        <a href="/InfinityGames/Negozio?categoria=0&ord=VENDUTI_ASC&q=&pag=1&perpag=12">Meno venduti</a>
                     </li>
                     <li>
-                        <a href="/InfinityGames/Sconto">Sconti</a>
-                    </li>
-                    <li>
-                        <a href="/InfinityGames/Popolari">Popolari</a>
-                    </li>
-                    <li>
-                        <a href="/InfinityGames/Venduti">Piu Venduti</a>
+                        <a href="/InfinityGames/Negozio?categoria=0&ord=VENDUTI_DESC&q=&pag=1&perpag=12">Piu Venduti</a>
                     </li>
                 </ul>
 
