@@ -1,4 +1,14 @@
 
+div.super_container {
+    background: #171a21;
+    width: 100%;
+    font-family: "Motiva Sans", Sans-serif;
+    font-weight: normal;
+    font-size: 14px;
+    position: relative;
+}
+
+
 .container_menu{
 
     position: relative;

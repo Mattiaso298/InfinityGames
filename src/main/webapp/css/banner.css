@@ -1,14 +1,7 @@
 /* ==========================================================================
    1. MAIN BANNER & CONTAINER LAYOUT
    ========================================================================== */
-div.super_container {
-    background: #171a21;
-    width: 100%;
-    font-family: "Motiva Sans", Sans-serif;
-    font-weight: normal;
-    font-size: 14px;
-    position: relative;
-}
+
 
 div.container {
     width: 900px;

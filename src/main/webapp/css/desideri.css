@@ -1,8 +1,23 @@
 
 .contain-desideri{
     margin: 2%;
+    font-size:13px;
 }
 
+#menu{
+    position: relative;
+    width: 100%;
+    border: Solid 1px #000000;
+    font-size: 15px;
+}
+
+.contieni-des{
+    padding: 10px;
+    background-color: slategray;
+    height: 150px;
+    transition: 0.5s;
+    border-bottom: solid 1px;
+}
 
 .contiene{
     margin: 2%;
@@ -34,5 +49,19 @@
     .des{
         width: 255px;
         height: 200px;
+    }
+}
+
+@media screen and (max-width: 500px){
+
+    .contieni-des{
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 827px){
+
+    .contain-desideri{
+        width: 100%;
     }
 }
