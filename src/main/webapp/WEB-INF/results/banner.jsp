@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="./css//assistenza.css" type="text/css"/>
     <link rel="stylesheet" href="./css/listaProdotti.css" type="text/css"/>
 
+    <link rel="stylesheet" href="./css//acquistoSuccesso.css" type="text/css"/>
+
     <script src="./javascript/menuRes.js"></script>
     <script src="./javascript/menuLaterale.js"></script>
 </head>

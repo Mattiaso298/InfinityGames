@@ -1,0 +1,14 @@
+.reg-all{
+    background-image: url('reg.jpg');
+    background-repeat: no-repeat;
+    height: 775px;
+    text-align: center;
+}
+.font{
+    color: white;
+    font-size: 32px;
+    padding: 55px;
+}
+.font p a{
+    text-decoration: none;
+}
