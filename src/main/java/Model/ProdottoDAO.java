@@ -493,15 +493,15 @@ public class ProdottoDAO {
     }
 
     // METODO AGGIORNATO - SENZA descrizione nella SELECT
-    public List<Prodotto> doRetrieveByLibreria(OrderByAlfabetico order, int id, int i, int perpag) {
+    public List<Prodotto> doRetrieveByLibreria(int id, int offset, int limit) {
         ArrayList<Prodotto> list = new ArrayList<Prodotto>();
         try (Connection con = ConPool.getConnection()) {
             PreparedStatement ps = con.prepareStatement(
-                    "SELECT idProdotto, nome, images, quantita FROM libreria WHERE idUtente=? " + order.sql + " LIMIT ?, ?"
+                    "SELECT idProdotto, nome, images, quantita FROM libreria WHERE idUtente=? ORDER BY nome ASC LIMIT ?, ?"
             );
             ps.setInt(1, id);
-            ps.setInt(2, i);
-            ps.setInt(3, perpag);
+            ps.setInt(2, offset);
+            ps.setInt(3, limit);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Prodotto p = new Prodotto();
@@ -525,6 +525,21 @@ public class ProdottoDAO {
         private OrderBySconto(String sql) {
             this.sql = sql;
         }
+    }
+    public int countByLibreria(int idUtente) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement(
+                    "SELECT COUNT(*) FROM libreria WHERE idUtente=?"
+            );
+            ps.setInt(1, idUtente);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
     }
 
     public List<Prodotto> doRetrieveBySconto(OrderBySconto orderBy, int i, int perpag) {
