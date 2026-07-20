@@ -19,36 +19,6 @@
 
                 <c:choose>
                     <c:when test="${libreria.size() > 0}">
-                        <!-- MENU # 1 -->
-                        <div id="menu-main">
-                            <div class="tab-bar">
-                                <div class="ordina">
-                                    <p>Ordine:
-                                        <c:forEach items="${ord.values()}" var="o">
-                                            <c:choose>
-                                                <c:when test="${o == 'DEFAULT'}">
-                                                    <c:set var="desc" value="default" />
-                                                </c:when>
-                                                <c:when test="${o == 'PREZZO_ASC'}">
-                                                    <c:set var="desc" value="alfabetico(ASC)" />
-                                                </c:when>
-                                                <c:when test="${o == 'PREZZO_DESC'}">
-                                                    <c:set var="desc" value="alfabetico(DESC)" />
-                                                </c:when>
-                                            </c:choose>
-                                            <c:choose>
-                                                <c:when test="${o == ord}">
-                                                    <i>${desc}</i>
-                                                </c:when>
-                                                <c:otherwise>
-                                                    <a href="?pag=${pag}&perpag=${perpag}&ord=${o}">${desc}</a>
-                                                </c:otherwise>
-                                            </c:choose>
-                                        </c:forEach>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
 
                         <div id="menu">
                             <c:forEach items="${libreria}" var="prodotto">
@@ -94,8 +64,16 @@
                             </c:forEach>
                         </div>
 
+                        <!-- PAGINAZIONE CORRETTA -->
                         <div style="position: relative; top: 10px">
-                            <a <c:if test="${pag > 1}">href="?id=${param.id}&pag=${pag - 1}"</c:if>>&larr; precedente</a>
+                            <c:choose>
+                                <c:when test="${pag > 1}">
+                                    <a href="?pag=${pag - 1}">&larr; precedente</a>
+                                </c:when>
+                                <c:otherwise>
+                                    <span style="color: gray">&larr; precedente</span>
+                                </c:otherwise>
+                            </c:choose>
                             &emsp;
                             <c:forEach begin="1" end="${npag}" varStatus="loop">
                                 <c:choose>
@@ -103,12 +81,19 @@
                                         <b>${loop.index}</b>
                                     </c:when>
                                     <c:otherwise>
-                                        <a href="?id=${param.id}&pag=${loop.index}">${loop.index}</a>
+                                        <a href="?pag=${loop.index}">${loop.index}</a>
                                     </c:otherwise>
                                 </c:choose>
                             </c:forEach>
                             &emsp;
-                            <a <c:if test="${pag < npag}">href="?id=${param.id}&pag=${pag + 1}"</c:if>>successiva &rarr;</a>
+                            <c:choose>
+                                <c:when test="${pag < npag}">
+                                    <a href="?pag=${pag + 1}">successiva &rarr;</a>
+                                </c:when>
+                                <c:otherwise>
+                                    <span style="color: gray">successiva &rarr;</span>
+                                </c:otherwise>
+                            </c:choose>
                         </div>
                     </c:when>
                     <c:otherwise>

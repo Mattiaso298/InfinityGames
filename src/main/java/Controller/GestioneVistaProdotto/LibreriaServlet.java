@@ -1,6 +1,5 @@
 package Controller.GestioneVistaProdotto;
 
-
 import Controller.GestioneUtente.MyServletException;
 import Model.*;
 
@@ -29,53 +28,48 @@ public class LibreriaServlet extends HttpServlet {
             ProdottoDAO service = new ProdottoDAO();
 
             String pagstr = request.getParameter("pag");
-            int pag;
-            if (pagstr == null || pagstr.equals("")) {
-                pag = 1;
-            } else {
-
+            int pag = 1;
+            if (pagstr != null && !pagstr.isEmpty()) {
                 try {
                     pag = Integer.parseInt(pagstr);
-
                 } catch (NumberFormatException e) {
-                    throw new MyServletException("Id prodotto non valido");
+                    pag = 1;
                 }
             }
-            request.setAttribute("pag", pag);
 
             int perpag = 10;
 
-            if (utente.getLibreria() != null) {
-                int totaleprodotti = utente.getLibreria().size();
+            // USA IL METODO countByLibreria per ottenere il totale
+            int totaleprodotti = service.countByLibreria(utente.getId());
+
+            if (totaleprodotti > 0) {
                 int npag = (totaleprodotti + perpag - 1) / perpag;
+
+                // Correzione: assicura che pag sia nel range valido
+                if (pag > npag) {
+                    pag = npag;
+                }
+                if (pag < 1) {
+                    pag = 1;
+                }
+
+                request.setAttribute("pag", pag);
                 request.setAttribute("npag", npag);
 
-                String ordstr = request.getParameter("ord");
-                ProdottoDAO.OrderByAlfabetico ord;
-                if (ordstr != null && (ordstr.equals("DEFAULT") || ordstr.equals("PREZZO_ASC") || ordstr.equals("PREZZO_DESC"))) {
-                    ord = ordstr == null ? ProdottoDAO.OrderByAlfabetico.DEFAULT : ProdottoDAO.OrderByAlfabetico.valueOf(ordstr);
-                }else{
-                    ord= ProdottoDAO.OrderByAlfabetico.DEFAULT;
-                }
-                request.setAttribute("ord", ord);
-
-                List<Prodotto> prodotti = service.doRetrieveByLibreria(ord, utente.getId(), (pag - 1) * perpag, perpag);
+                List<Prodotto> prodotti = service.doRetrieveByLibreria(utente.getId(), (pag - 1) * perpag, perpag);
 
                 request.setAttribute("libreria", prodotti);
 
-                RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/results/libreria.jsp");
-
-                dispatcher.forward(request, response);
-                return;
-
-            }else{
-
-               request.setAttribute("libreria", Collections.emptyList());
-                RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/results/libreria.jsp");
-                dispatcher.forward(request, response);
+            } else {
+                request.setAttribute("pag", 1);
+                request.setAttribute("npag", 0);
+                request.setAttribute("libreria", Collections.emptyList());
             }
 
-        }else {
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/results/libreria.jsp");
+            dispatcher.forward(request, response);
+
+        } else {
             RequestDispatcher dispatcher = request.getRequestDispatcher("/login.jsp");
             dispatcher.forward(request, response);
         }
