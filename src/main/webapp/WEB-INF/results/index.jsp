@@ -11,9 +11,8 @@
         <div class="totale">
             <div class="fianco">
                 <h2>IN SCONTO</h2>
-
                 <div class="sconti-container">
-                    <c:forEach items="${sconti}" var="prodotto" begin="0" end="2">
+                    <c:forEach items="${sconti}" var="prodotto" >
                         <!-- Aggiunta classe mySlidesSconti e animazione fade -->
                         <div class="mySlidesSconti fade">
                             <div class="sconti">
@@ -95,8 +94,8 @@
                             </li>
                         </span>
 
-                        <form class="form-inline" method = "get" action="Prodotto" id = "filtroForm">
-                            <input type="text" id = "inputText" name="id" list="ricerca-datalist" placeholder="Ricerca" onkeyup="ricerca(this.value)" value="<c:out value="${param.q}" />">
+                        <form class="form-inline" method = "get" action="Negozio" id = "filtroForm">
+                            <input type="text" id = "inputText" name="q" list="ricerca-datalist" placeholder="Ricerca" autocomplete="off" onkeyup="ricerca(this.value)" value="<c:out value="${param.q}" />">
                             <button type="submit"><img src="./images/search.png" width="15px" height="15px"></button>
                             <datalist id="ricerca-datalist"></datalist>
                             <p id="risultati"style="display: none;" > risultati in p </p>

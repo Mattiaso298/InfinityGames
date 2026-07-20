@@ -35,11 +35,6 @@ function ricerca(str) {
     xmlHttpReq.send();
 }
 
-function forzaReindirizzamento(idToRedirect) {
-
-    window.location.href = "Prodotto?id=" + encodeURIComponent(idToRedirect);
-}
-
 const inputField = document.getElementById('inputText');
 
 inputField.addEventListener('input', function(event) {
@@ -48,9 +43,16 @@ inputField.addEventListener('input', function(event) {
         myCustomFunction(this.value);
 
     } else if (event.inputType === undefined) {
-            myCustomFunction(this.value);
+        myCustomFunction(this.value);
     }
 });
+
+function forzaReindirizzamento(idToRedirect) {
+
+    window.location.href = "Prodotto?id=" + encodeURIComponent(idToRedirect);
+}
+
+
 
 function myCustomFunction(selectedValue) {
 
