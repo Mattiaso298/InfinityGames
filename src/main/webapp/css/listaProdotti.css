@@ -79,3 +79,10 @@
     float: right;
     margin-right: 8%
 }
+
+@media screen and (max-width: 461px){
+
+    .contieni{
+        height: 180px;
+    }
+}

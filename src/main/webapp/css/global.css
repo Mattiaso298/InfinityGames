@@ -8,6 +8,12 @@ div.super_container {
     position: relative;
 }
 
+#menu{
+    position: relative;
+    width: 100%;
+    border: Solid 1px #000000;
+    font-size: 15px;
+}
 
 .container_menu{
 
