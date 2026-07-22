@@ -57,7 +57,7 @@
                         <li class="nav-item">
                             <a href="#" class="accordion">GIOCHI</a>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" href="Negozio?ord=PREZZO_ASC">In sconto</a>
+                                <a class="dropdown-item" href="Negozio?ord=VENDUTI_ASC">Meno Venduti</a>
                                 <a class="dropdown-item" href="Negozio?ord=VENDUTI_DESC">Più venduti</a>
                             </div>
                         </li>

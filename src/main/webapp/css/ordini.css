@@ -2,10 +2,9 @@
     margin-left: 2%;
     margin-top: 2%;
     margin-bottom: 2%;
-
 }
-.ordini{
 
+.ordini{
     margin-bottom: 10px;
 }
 
@@ -13,6 +12,7 @@
     display: inline-block;
     margin-right: 2%;
 }
+
 .contain-ord{
 
     background-color: lightgray;
@@ -22,12 +22,11 @@
     transition: 0.5s;
 }
 
-
-
 .info-lato{
     display: inline-block;
     margin-right: 5px;
 }
+
 .info{
     border: solid black;
     width: 460px;
@@ -35,6 +34,7 @@
     padding: 5px;
     border-bottom: none;
 }
+
 @media screen and (max-width: 490px){
 
     .info{
