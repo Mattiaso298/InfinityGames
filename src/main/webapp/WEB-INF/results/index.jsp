@@ -57,13 +57,12 @@
                                      <a href="./Negozio" class="accordion">IL TUO NEGOZIO </a>
                                      <div class="dropdown-menu">
                                          <a class="dropdown-item" href="./ListaDesideri">Lista dei desideri</a>
-                                         <a class="dropdown-item" href="./notizie.jsp">Chi siamo</a>
                                      </div>
                                  </li>
                             </span>
 
                         <li class="nav-item">
-                                <a href="#" class="accordion">GIOCHI </a>
+                                <a href="#" class="accordion">ORDINE </a>
                                 <div class="dropdown-menu">
                                     <a class="dropdown-item" href="Negozio?ord=ALFABETICO_ASC">A-Z</a>
                                     <a class="dropdown-item" href="Negozio?ord=ALFABETICO_DESC">Z-A</a>
@@ -92,7 +91,11 @@
 
                             <span class="hid-index">
                             <li class="nav-item">
-                                <a href="./Assistenza" class="accordion">ASSISTENZA</a>
+                                <a href="#" class="accordion">Aiuto</a>
+                                    <div class="dropdown-menu">
+                                         <a class="dropdown-item" href="./Assistenza">Assistenza</a>
+                                         <a class="dropdown-item" href="./notizie.jsp">Chi siamo</a>
+                                     </div>
                             </li>
                         </span>
 
@@ -146,11 +149,11 @@
                     <a class="vertical_item" href="#">
                         <img src="./images/logoTSW.png" width="150" height="100">
                     </a>
-                    <h4>SFOGLIA PER GENERE</h4>
-                    <c:forEach items="${applicationScope.categorie}" var="categoria">
-                        <a class="vertical_item" href="Negozio?categoria=${categoria.id}">${categoria.nome}</a>
-                    </c:forEach>
                 </div>
+<%--                    <h4>SFOGLIA PER GENERE</h4>--%>
+<%--                    <c:forEach items="${applicationScope.categorie}" var="categoria">--%>
+<%--                        <a class="vertical_item" href="Negozio?categoria=${categoria.id}">${categoria.nome}</a>--%>
+<%--                    </c:forEach>--%>
             </section>
         </div>
     </div>

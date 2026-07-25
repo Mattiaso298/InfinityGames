@@ -47,13 +47,25 @@
                     <a class="menuitem" href="${pageContext.request.contextPath}/Negozio" style="text-decoration: none">NEGOZIO</a>
                     <div class="dropdown-nonresp">
                         <a href="ListaDesideri">Lista dei desideri</a>
-                        <a href="./notizie.jsp">Chi siamo</a>
                     </div>
                 </li>
                 <li class="dropdown">
                     <a class="menuitem" href="Libreria" style="text-decoration: none">LA TUA LIBRERIA</a>
                 </li>
-                <a class="menuitem" href="Assistenza" style="text-decoration: none">ASSISTENZA</a>
+
+                <li class="dropdown">
+                    <a class="menuitem" href="#" style="text-decoration: none">AIUTO</a>
+
+                    <div class="dropdown-nonresp">
+                        <a href="Assistenza">Assistenza</a>
+                        <a href="./notizie.jsp">Chi siamo</a>
+                    </div>
+
+                </li>
+
+
+
+
                 <a class="menuitem" href="Carrello" style="text-decoration: none">CARRELLO
                     <c:if test="${carrello.prodotti.size() != null && carrello.prodotti.size() > 0}">
                         (${carrello.prodotti.size()})
