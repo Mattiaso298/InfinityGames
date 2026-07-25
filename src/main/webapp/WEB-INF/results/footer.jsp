@@ -4,27 +4,18 @@
 <%@taglib prefix="c"
           uri="http://java.sun.com/jsp/jstl/core"%>
 
-<!-- Footer -->
 <footer class="page-footer " ondblclick="chiudi(this)">
-
-    <!-- Footer Links -->
-    <div class="container-fluid "> <!-- non fa nulla questa div class >
-
+    <div class="container-fluid "> <!-- non fa nulla questa div class > -->
         <div class="roww">
-
-            <!-- Grid column -->
             <div class="col-md-3 ">
-
-                <!-- Links -->
                 <p class="text-uppercase">Home</p>
-
                 <ul class="list-unstyled">
                     <li>
                         <a href="/InfinityGames/Negozio">Negozio</a>
                     </li>
-<%--                    <li>--%>
-<%--                        <a href="/InfinityGames/Sconto">Sconti</a>--%>
-<%--                    </li>--%>
+                    <%--                    <li>--%>
+                    <%--                        <a href="/InfinityGames/Sconto">Sconti</a>--%>
+                    <%--                    </li>--%>
                     <li>
                         <a href="/InfinityGames/Negozio?categoria=0&ord=VENDUTI_ASC&q=&pag=1&perpag=12">Meno venduti</a>
                     </li>
@@ -34,23 +25,20 @@
                 </ul>
 
             </div>
-            <!-- Grid column -->
 
-            <!-- Grid column -->
             <div class="col-md-3 ">
 
-                <!-- Links -->
                 <p class="text-uppercase">Altro</p>
 
                 <ul class="list-unstyled">
                     <li>
                         <a href="./contatti.jsp">Contatti</a>
                     </li>
-<c:if test="${utente == null}">
-                    <li>
-                        <a href="./login.jsp">Login</a>
-                    </li>
-</c:if>
+                    <c:if test="${utente == null}">
+                        <li>
+                            <a href="./login.jsp">Login</a>
+                        </li>
+                    </c:if>
                     <li>
                         <a href="./notizie.jsp">Notizie</a>
                     </li>
@@ -60,23 +48,21 @@
                 </ul>
 
             </div>
-            <!-- Grid column -->
 
             <div class="col-md">
 
-                <!-- Call to action -->
                 <ul class="list-unstyled">
                     <li class="list-inline-item">
                         <c:choose>
-                            <c:when test="${utente == null}">
-                            <p class="text-uppercase">Registrati</p>
+                        <c:when test="${utente == null}">
+                        <p class="text-uppercase">Registrati</p>
                     </li>
                     <li class="list-inline-item">
                         <span class="radius">
                         <a href="./registrazione.jsp">Sign up!</a>
                         </span>
                     </li>
-                            </c:when>
+                    </c:when>
                     <c:otherwise>
                         <p class="text-uppercase">Benvenuto</p>
                         </li>
@@ -86,21 +72,12 @@
                           </span>
                         </li>
                     </c:otherwise>
-                        </c:choose>
-
+                    </c:choose>
                 </ul>
-                <!-- Call to action -->
-
             </div>
-
         </div>
-        <!-- Grid row -->
-
     </div>
-    <!-- Footer Links -->
-
 </footer>
-<!-- Footer -->
 
 <script src="./javascript/admin-form.js"></script>
 <script src="./javascript/carrello.js"></script>
