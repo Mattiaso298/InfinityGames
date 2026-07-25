@@ -10,7 +10,6 @@
     <!-- Footer Links -->
     <div class="container-fluid "> <!-- non fa nulla questa div class >
 
-        <!-- Grid row -->
         <div class="roww">
 
             <!-- Grid column -->
@@ -103,9 +102,6 @@
 </footer>
 <!-- Footer -->
 
-<script src="./javascript/ricerca.js"></script>
-<script  src="./javascript/xfade2.js"></script>
-<script src="./javascript/navbar.js"></script>
 <script src="./javascript/admin-form.js"></script>
 <script src="./javascript/carrello.js"></script>
 <script src="./javascript/desideri-rimuovi.js"></script>
@@ -113,5 +109,7 @@
 <script src="./javascript/ordiniUtente.js"></script>
 <script src="./javascript/addDesideri.js"></script>
 <script src="./javascript/validazione_form_registrazione.js"></script>
+<script src="./javascript/IndexDropdownClick.js"></script>
+
 </body>
 </html>

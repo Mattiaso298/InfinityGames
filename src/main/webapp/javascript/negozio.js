@@ -122,8 +122,8 @@ function cambiaPagina(pag) {
     var url = "Negozio?categoria=" + encodeURIComponent(currentCategoria) +
         "&ord=" + encodeURIComponent(currentOrd) +
         "&q=" + encodeURIComponent(currentQ) +
-        "&pag=" + encodeURIComponent(pag) +
-        "&perpag=12";
+        "&pag=" + encodeURIComponent(pag)
+        ;
 
     // 3. Esegui il reindirizzamento
     window.location.href = url;

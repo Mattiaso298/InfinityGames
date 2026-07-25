@@ -6,7 +6,7 @@
 <jsp:include page="banner.jsp">
     <jsp:param name="pageTitle" value="Assistenza"/>
 </jsp:include>
-<div class="assistenza" ondblclick="chiudi(this)">
+<div class="assistenza">
 
     <c:choose>
     <c:when test="${utente != null}">

@@ -16,6 +16,7 @@ img {
     vertical-align: middle;
 }
 
+
 /* ==========================================================================
     HOMEPAGE GRID & WRAPPER LAYOUT
    ========================================================================== */
@@ -47,7 +48,7 @@ img {
 
 .sconti img {
     width: 100%;
-    height: 200px;
+    height: 175px;
 }
 
 .sc1 {
@@ -107,14 +108,31 @@ li.nav-item {
 }
 
 div.dropdown-menu {
-    opacity: 0;
+    /*opacity: 0;*/
+    display: none;
     position: absolute;
     background: #eeeeee;
     top: 215px;
     min-width: 80px;
     z-index: 1;
-    pointer-events: none;
+    /*pointer-events: none;*/
 }
+
+/*#nav-item-cat-id{*/
+/*    display:none;*/
+/*}*/
+
+/*div.dropdown-menu #nav-item-cat-id{*/
+/*    display:block;*/
+/*    background: #eeeeee;*/
+/*}*/
+
+/*.nav-item:hover #nav-item-cat-id{*/
+/*    !*opacity: 1;*!*/
+/*    !*display: block;*!*/
+/*    pointer-events: auto;*/
+/*}*/
+
 
 
 a.dropdown-item {
@@ -131,7 +149,8 @@ a.dropdown-item:hover {
 }
 
 .nav-item:hover .dropdown-menu {
-    opacity: 1;
+    /*opacity: 1;*/
+    display: block;
     pointer-events: auto;
 }
 
@@ -169,7 +188,7 @@ a.dropdown-item:hover {
 
 .mySlides img {
     width: 100%;
-    height: 450px;
+    height: 400px;
 
 }
 
@@ -193,6 +212,13 @@ a.dropdown-item:hover {
     transition: 0.6s ease;
     border-radius: 0 3px 3px 0;
     user-select: none;
+}
+
+button.prev, button.next {
+    background-color: #f000;
+    color: #fff;
+    border: none;
+
 }
 
 .prev{
@@ -334,22 +360,40 @@ a.vertical_item:hover {
 }
 
 @media screen and (max-width: 1090px) {
-    .fianco {
-        overflow: hidden;
-        width: 0%;
-        height: 0%;
-        transition: width 0.25s;
+    #drinks{
+        display: none;
+
     }
+
+    .totale {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .allinea {
+        float: none;
+        order: 1;
+        margin-left: 0;
+        width: 100%;
+    }
+    .fianco {
+        float: none;
+        order: 2;
+        margin-left: 0;
+        margin-top: 40px;
+        width: 300px;
+    }
+
     .sub-sc {
         width: 0px;
     }
     .sc2 {
         position: relative;
     }
-    .allinea {
-        margin-left: 12%;
-    }
+
 }
+
+
 
 @media screen and (max-width: 920px) {
     .homepage .totale .allinea {
@@ -378,10 +422,10 @@ a.vertical_item:hover {
         display: block;
     }
 
-
-    .navbar .navbar-nav .nav-item:hover .dropdown-menu {
-        display: none;
+    div.dropdown-menu {
+        position:static;
     }
+
     .navbar .navbar-nav, .navbar .form-inline button {
         float: none;
         display: block;
@@ -404,6 +448,7 @@ a.vertical_item:hover {
     .slideshow-container {
         margin: 0 4%;
     }
+
 }
 
 @media only screen and (max-width: 300px) {

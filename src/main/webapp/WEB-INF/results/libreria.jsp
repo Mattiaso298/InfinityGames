@@ -28,7 +28,6 @@
                                             <%--                                            <img src="images/prodotti/${prodotto.images}">--%>
                                         <a class="sub-img" href="Ordine?id=${prodotto.id}">
                                             <img src="images/prodotti/${prodotto.images}">
-
                                         </a>
                                     </div>
                                     <div class="col-2">
@@ -53,7 +52,7 @@
                                             </p>
                                             <p>Categorie:
                                                 <c:forEach items="${prodotto.categorie}" var="categoria" varStatus="status">
-                                                    <a class="categoria" href="CategoriaServlet?id=<c:out value="${categoria.id}"/>">
+                                                    <a class="categoria" href="Negozio?categoria=<c:out value="${categoria.id}"/>">
                                                         <c:out value="${categoria.nome}" />
                                                     </a><c:if test="${not status.last}">, </c:if>
                                                 </c:forEach>

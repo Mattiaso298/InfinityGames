@@ -82,7 +82,7 @@ public class CarrelloDAO {
     public static Carrello doRetrieveByIdUtente(int id) {
         try (Connection con = ConPool.getConnection()) {
             PreparedStatement psCa = con
-                    .prepareStatement("SELECT c.idUtente,p.id,c.quantita,p.prezzo,p.nome,p.descrizione,p.sconto FROM carrello c LEFT JOIN Prodotto p on idProdotto=id WHERE idUtente=?");
+                    .prepareStatement("SELECT c.idUtente,p.id,c.quantita,p.prezzo,p.nome,p.descrizione,p.sconto , p.images FROM carrello c LEFT JOIN Prodotto p on idProdotto=id WHERE idUtente=?");
 
             psCa.setInt(1, id);
 
@@ -97,11 +97,11 @@ public class CarrelloDAO {
                 prodotto.setNome(rs.getString(5));
                 prodotto.setDescrizione(rs.getString(6));
                 prodotto.setSconto(rs.getInt(7));
+                prodotto.setImages(rs.getString(8));
                 Carrello.ProdottoQuantita prodottoQuantita = new Carrello.ProdottoQuantita(prodotto, rs.getInt(3));
                 LinkedHashMap<Integer, Carrello.ProdottoQuantita> link = new LinkedHashMap<>();
                 link.put(prodotto.getId(), prodottoQuantita);
                 car.setProdotti(link);
-
             }
 
             return car;

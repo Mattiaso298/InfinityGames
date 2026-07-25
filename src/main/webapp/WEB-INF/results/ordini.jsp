@@ -9,16 +9,16 @@
 <c:choose>
     <c:when test="${utente != null}">
         <c:if test="${ordini.size() > 0}">
-            <div class="all" ondblclick="chiudi(this)">
+            <div class="all" >
             <p>IN QUESTA SEZIONE PUOI TROVARE TUTTI GLI ORDINI EFFETTUATI</p>
             <c:forEach items="${ordini}" var="ord">
                 <div class="ordini">
-                    <div class="info">
-                        <div class="info-lato"><p>Numero Ordine: ${ord.id}</p></div>
-                        <div class="info-lato"><p>Data: ${ord.data}</p></div>
-                        <div class="info-lato"><p>Totale: ${String.format("%.2f",ord.totale)}€</p></div>
-                        <div class="info-lato"><p><i class="fa fa-angle-double-down"></i></p></div>
-                    </div>
+                    <button type="button" class="info" onclick="toggleOrdine(this)" aria-label="Dettagli ordine ${ord.id}">
+                        <span class="info-lato">Numero Ordine: ${ord.id}</span>
+                        <span class="info-lato">Data: ${ord.data}</span>
+                        <span class="info-lato">Totale: ${String.format("%.2f",ord.totale)}€</span>
+                        <span class="info-lato" aria-hidden="true">&#11167;</span>
+                    </button>
                     <div class="contain-ord">
                         <c:forEach items="${ord.prodotti}" var="prodotto">
                             <div class="prodotto-ordine">

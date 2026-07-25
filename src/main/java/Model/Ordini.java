@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Ordini {
-
+        private int quantita;
         private int id;
         private String data;
         private double totale;
@@ -27,6 +27,8 @@ public class Ordini {
             this.data = data;
         }
 
+    public void setQuantita(int quantita){ this.quantita = quantita; }
+
         public String getData() {
             return data;
         }
@@ -42,6 +44,7 @@ public class Ordini {
     public int getUtente() {
             return Utente;
         }
+    public int getQuantita(){return this.quantita;}
 
 
          public void setUtente(int utente) {
@@ -55,4 +58,6 @@ public class Ordini {
          public void setProdotti(List<Carrello.ProdottoQuantita> prodotti) {
             this.prodotti = prodotti;
          }
+
+
 }

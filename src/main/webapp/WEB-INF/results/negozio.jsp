@@ -154,4 +154,5 @@
 
 </html>
 
+<script src="./javascript/ricerca.js"></script>
 <jsp:include page="footer.jsp"/>

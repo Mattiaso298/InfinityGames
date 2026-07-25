@@ -69,7 +69,7 @@ public class OrdiniDAO {
     public List<Ordini> getRetrieveByProdottoUtente(int pid, int uid) {
         try (Connection con = ConPool.getConnection()) {
             // La query unisce dettaglio_ordini e prodotto_ordini per filtrare sia per utente che per prodotto
-            String query = "SELECT d.idOrd, d.idUte, d.data_acq, d.totale " +
+            String query = "SELECT d.idOrd, d.idUte, d.data_acq, d.totale, p.quantita " +
                     "FROM dettaglio_ordini d " +
                     "JOIN prodotto_ordini p ON d.idOrd = p.idOrdine " +
                     "WHERE d.idUte = ? AND p.idProdotto = ?;";
@@ -87,6 +87,7 @@ public class OrdiniDAO {
                 ordini.setUtente(rs.getInt(2));
                 ordini.setData(rs.getString(3));
                 ordini.setTotale(rs.getDouble(4));
+                ordini.setQuantita(rs.getInt(5));
 
                 // Richiama il metodo getProdotti per popolare la lista dei prodotti di quell'ordine
                 ordini.setProdotti(getProdotti(con, ordini.getId()));

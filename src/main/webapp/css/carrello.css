@@ -25,8 +25,8 @@
 .carrello img {
     margin-top: 5px;
     margin-bottom: 10px;
-    width: 120px;
-    height: 180px;
+    width: 155px;
+    height: 107px;
 
 }
 
@@ -65,6 +65,7 @@ float: right;
     padding: 10px;
     margin-left: 5%;
     margin-bottom: 10px;
+    float:right;
 }
 .sub{
     display: inline-block;

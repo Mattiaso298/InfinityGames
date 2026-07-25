@@ -44,7 +44,8 @@
 .contieni{
     padding: 10px;
     background-color: slategray;
-    height: 150px;
+    min-height: 150px;
+    overflow: hidden;
     transition: 0.5s;
     border-bottom: solid 1px;
 }
@@ -55,8 +56,9 @@
 }
 
 .sub-img img{
-    width: 100px;
-    height: 120px;
+    width: 155px;
+    height: 107px;
+    margin: 10px;
 }
 .col-2{
     display: inline-block;

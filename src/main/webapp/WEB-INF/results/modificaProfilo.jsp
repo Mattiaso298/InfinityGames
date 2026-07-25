@@ -8,11 +8,20 @@
 </jsp:include>
 <c:choose>
     <c:when test="${utente != null}">
-        <div class="contain" ondblclick="chiudi(this)">
+        <div class="contain" >
             <div class="contain-all" style="padding: 2%">
                 <div class="info">
                     <div class="img-profilo">
-                        <img src="./images/utenti/${utente.images}" width="100px" height="120px">
+
+                        <c:choose>
+                            <c:when test="${not empty utente.images}">
+                                <img src="./images/utenti/${utente.images}" width="100px" height="120px">
+                            </c:when>
+                            <c:otherwise>
+                                <img src="./images/utenti/default.jpg" width="100px" height="120px">
+                            </c:otherwise>
+                        </c:choose>
+
                     </div>
                     <div class="nome">
                         <h3>${utente.username}</h3>
@@ -26,17 +35,20 @@
 
                     <form name="modifica" action="Modifica" method="post">
 
-                            <div class="form-info">
-                                <div><label>Password Precedente</label></div>
-                                <div><input type="password" name="passwordPrecedente" id ="passwordPrecedente"  oninput="validaPasswordPrecedente()"></div>
-                            </div>
+                        <div class="form-info">
+                            <div><label>Password Precedente</label></div>
+                            <div><input type="password" name="passwordPrecedente" id="passwordPrecedente"
+                                        oninput="validaPasswordPrecedente()"></div>
+                        </div>
                         <div class="form-info">
                             <div><label>Modifica Password </label></div>
-                            <div><input type="password" name="password" id = "password" oninput="validaPasswordProfilo()"></div>
+                            <div><input type="password" name="password" id="password" oninput="validaPasswordProfilo()">
+                            </div>
                         </div>
                         <div class="form-info">
                             <div><label>Password (conferma)</label></div>
-                            <div><input type="password" name="passwordConferma" id = "passwordConferma"  oninput="validaPasswordProfilo()"></div>
+                            <div><input type="password" name="passwordConferma" id="passwordConferma"
+                                        oninput="validaPasswordProfilo()"></div>
                         </div>
                         <div>
                             <input id="salva" name="salvaModifiche" type="submit" value="Salva" disabled>
@@ -46,7 +58,16 @@
 
                     <form  method="post" action="Modifica" enctype="multipart/form-data">
                         <div><label>Modifica Immagine</label></div>
-                        <div class="imag-prf"><img src="./images/utenti/${utente.images}"></div>
+                        <div class="imag-prf">
+                            <c:choose>
+                                <c:when test="${not empty utente.images}">
+                                    <img src="./images/utenti/${utente.images}">
+                                </c:when>
+                                <c:otherwise>
+                                    <img src="./images/utenti/default.jpg">
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
                         <div><input  type="file" name="file" ></div>
                         <div><input type="submit" name="Aggiorna" value="Aggiorna"></div>
                     </form>

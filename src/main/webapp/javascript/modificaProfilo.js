@@ -5,8 +5,8 @@ var borderNo = '2px solid #f00';
 
 
 function validaPasswordPrecedente(){
-    var inputpw =document.getElementById("passwordPrecedente");
-//    var inputPassPrec = document.forms['modifica']['passwordPrecedente'];
+    var inputPassPrec = document.getElementById("passwordPrecedente");
+
     var passPrec = inputPassPrec.value;
     if (passPrec.length >= 8 && passPrec.toUpperCase() != passPrec
         && passPrec.toLowerCase() != passPrec && /[0-9]/.test(passPrec)) {
@@ -39,15 +39,16 @@ function validaPasswordPrecedente(){
 
 
 function validaPasswordProfilo() {
-    var inputpw =document.getElementById("password");
-    var inputpw =document.getElementById("passwordConferma");
-//    var inputpw = document.forms['modifica']['password'];
-//    var inputpwconf = document.forms['modifica']['passwordConferma'];
-    var password = inputpw.value;
-    if (password.length >= 8 && password.toUpperCase() != password
-            && password.toLowerCase() != password && /[0-9]/.test(password)) {
+    // Define both variables correctly with unique names
+    var inputpw = document.getElementById("password");
+    var inputpwconf = document.getElementById("passwordConferma");
 
-            inputpw.style.border = borderOk;
+    var password = inputpw.value;
+
+    if (password.length >= 8 && password.toUpperCase() != password
+        && password.toLowerCase() != password && /[0-9]/.test(password)) {
+
+        inputpw.style.border = borderOk;
 
         if (password == inputpwconf.value) {
             inputpwconf.style.border = borderOk;
@@ -65,7 +66,6 @@ function validaPasswordProfilo() {
     }
     cambiaStatoModifica();
 }
-
 
 
 

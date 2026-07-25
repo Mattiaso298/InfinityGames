@@ -90,6 +90,10 @@ function controllaDuplicati(selectModificato) {
     var select3 = document.getElementsByName("prod3")[0];
     var select4 = document.getElementsByName("prod4")[0];
 
+    if (!selects || !select2 || !select3 || !select4) {
+        return true;
+    }
+
     var values = [
         selects.value,
         select2.value,
@@ -115,6 +119,10 @@ function aggiornaSelect() {
     var select2 = document.getElementsByName("prod2")[0];
     var select3 = document.getElementsByName("prod3")[0];
     var select4 = document.getElementsByName("prod4")[0];
+
+    if (!selects || !select2 || !select3 || !select4) {
+        return true;
+    }
 
     var valoriSelezionati = [
         selects.value,
@@ -151,6 +159,7 @@ function aggiornaSelect() {
         }
     }
 }
+
 
 window.onload = function() {
     aggiornaSelect();

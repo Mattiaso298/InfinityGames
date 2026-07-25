@@ -6,79 +6,12 @@
     <jsp:param name="pageTitle" value="Gestione Prodotti in Evidenza"/>
 </jsp:include>
 
-<script>
-    function controllaDuplicati(selectModificato) {
-        var selects = document.getElementsByName("prod1")[0];
-        var select2 = document.getElementsByName("prod2")[0];
-        var select3 = document.getElementsByName("prod3")[0];
-        var select4 = document.getElementsByName("prod4")[0];
+<html>
 
-        var values = [
-            selects.value,
-            select2.value,
-            select3.value,
-            select4.value
-        ];
+<head>
+    <script src="./javascript/negozio.js"> </script>
+</head>
 
-        // Controlla duplicati
-        for (var i = 0; i < values.length; i++) {
-            for (var j = i + 1; j < values.length; j++) {
-                if (values[i] !== "" && values[i] === values[j]) {
-                    alert("Non puoi selezionare lo stesso prodotto due volte!");
-                    selectModificato.value = "";
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    function aggiornaSelect() {
-        var selects = document.getElementsByName("prod1")[0];
-        var select2 = document.getElementsByName("prod2")[0];
-        var select3 = document.getElementsByName("prod3")[0];
-        var select4 = document.getElementsByName("prod4")[0];
-
-        var valoriSelezionati = [
-            selects.value,
-            select2.value,
-            select3.value,
-            select4.value
-        ];
-
-        // Per ogni select, disabilita le opzioni già selezionate negli altri campi
-        var selectsArray = [selects, select2, select3, select4];
-
-        for (var s = 0; s < selectsArray.length; s++) {
-            var selectCorrente = selectsArray[s];
-            var valoreCorrente = selectCorrente.value;
-
-            // Scansiona tutte le option
-            for (var i = 0; i < selectCorrente.options.length; i++) {
-                var option = selectCorrente.options[i];
-                var valoreOpzione = option.value;
-
-                // Se il valore è selezionato in un altro select e non è quello corrente
-                if (valoreOpzione !== "" && valoreOpzione !== valoreCorrente) {
-                    var trovato = false;
-                    for (var j = 0; j < selectsArray.length; j++) {
-                        if (j !== s && selectsArray[j].value === valoreOpzione) {
-                            trovato = true;
-                            break;
-                        }
-                    }
-                    option.disabled = trovato;
-                } else {
-                    option.disabled = false;
-                }
-            }
-        }
-    }
-
-    window.onload = function() {
-        aggiornaSelect();
-    };
-</script>
 
 <c:choose>
     <c:when test="${utente != null && utente.isAdmin()}">
@@ -191,5 +124,5 @@
         <c:redirect url="error.jsp"/>
     </c:otherwise>
 </c:choose>
-
+</html>
 <jsp:include page="footer.jsp"/>

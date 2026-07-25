@@ -15,7 +15,7 @@
                 <div class="cat">
                     <p>>>Categorie:
                         <c:forEach items="${prodotto.categorie}" var="categoria" varStatus="status">
-                            <a href="CategoriaServlet?id=<c:out value="${categoria.id}"/>"><c:out
+                            <a href="Negozio?categoria=<c:out value="${categoria.id}"/>"><c:out
                                     value="${categoria.nome}"/></a><c:if test="${not status.last}">, </c:if>
                         </c:forEach>
                     </p>
@@ -46,6 +46,7 @@
                                             <div><p>Numero Ordine: ${ord.id}</p></div>
                                             <div><p>Data: ${ord.data}</p></div>
                                             <div><p>Totale: ${String.format("%.2f", ord.totale)}€</p></div>
+                                            <div><p>Quantita: ${ord.quantita}</p></div>
                                         </div>
                                     </c:forEach>
 

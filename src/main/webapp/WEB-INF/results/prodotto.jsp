@@ -13,7 +13,7 @@
     <div class="cat">
         <p>>>Categorie:
             <c:forEach items="${prodotto.categorie}" var="categoria" varStatus="status">
-                <a href="CategoriaServlet?id=<c:out value="${categoria.id}"/>"><c:out value="${categoria.nome}" /></a><c:if test="${not status.last}">, </c:if>
+                <a href="Negozio?categoria=<c:out value="${categoria.id}"/>"><c:out value="${categoria.nome}" /></a><c:if test="${not status.last}">, </c:if>
             </c:forEach>
         </p>
     </div>

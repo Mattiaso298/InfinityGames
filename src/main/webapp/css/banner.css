@@ -187,7 +187,7 @@ a.responsive-menu:hover {
 /* ==========================================================================
    5. RESPONSIVE MEDIA QUERIES
    ========================================================================== */
-@media screen and (max-width: 1010px) {
+@media screen and (max-width: 920px) {
     div.super_container {
         height: 100px;
     }
