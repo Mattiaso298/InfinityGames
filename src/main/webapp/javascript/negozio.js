@@ -96,7 +96,6 @@ function negozio(paginaRichiesta) {
             });
 
             if(currentCategoria > 0)
-                alert("num Pagine del prodotto: "+ pagProdottoCategoria);
             aggiornaPaginazione(pagProdottoCategoria);
         }
     }
