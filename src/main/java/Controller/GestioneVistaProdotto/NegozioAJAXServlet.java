@@ -85,13 +85,22 @@ public class NegozioAJAXServlet extends HttpServlet {
 
         String q = request.getParameter("q");
         int totalProdotti;
+
+
         if (q != null && !q.trim().isEmpty()) {
             // Ricerca FULLTEXT
             String search = q.trim();
             String against = search + "*";
-            totalProdotti = service.countByNomeFullText(against);
-            prodotti = service.doRetrieveByNomeFullText(against, ord, (pag - 1) * perpag, perpag);
-            request.setAttribute("q", q);
+            if(categoriaId > 0) {
+                totalProdotti = service.countByNomeFullText(against, categoriaId);
+                prodotti = service.doRetrieveByNomeFullText(against, categoriaId, ord, (pag - 1) * perpag, perpag);
+                request.setAttribute("q", q);
+            }else{
+                totalProdotti = service.countByNomeFullText(against);
+                prodotti = service.doRetrieveByNomeFullText(against, ord, (pag - 1) * perpag, perpag);
+                request.setAttribute("q", q);
+            }
+
         } else if (categoriaId > 0) {
             totalProdotti = service.countByCategoria(categoriaId);
             prodotti = service.doRetrieveByCategoriaLimit(categoriaId, ord, (pag - 1) * perpag, perpag);
@@ -99,6 +108,7 @@ public class NegozioAJAXServlet extends HttpServlet {
             totalProdotti = service.countAllProdotti();
             prodotti = service.doRetrieveByNegozioLimit(ord, (pag - 1) * perpag, perpag);
         }
+
 
         // 5. Calcolo pagine
         int npag = (totalProdotti + perpag - 1) / perpag;

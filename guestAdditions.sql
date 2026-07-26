@@ -1,7 +1,5 @@
--- 1. ELIMINA IL VECCHIO DATABASE (per fare pulizia)
 DROP DATABASE IF EXISTS modelloMVC;
 
--- 2. CREA IL NUOVO DATABASE
 CREATE DATABASE modelloMVC;
 USE modelloMVC;
 
@@ -110,8 +108,18 @@ CREATE TABLE desideri (
 -- Utenti
 INSERT INTO Utente (username, passwordhash, email, adminn, images)
 VALUES
-    ('mattone', '5ea345ab330cf29f81d8de9bf5466f508fe351e1', 'mario.rossi@example.com', FALSE, NULL),
-    ('mattoneAdmin', '5ea345ab330cf29f81d8de9bf5466f508fe351e1', 'marioAdmin.rossi@example.com', TRUE, NULL);
+    ('userone1', SHA1('Password1'), 'userone1@example.com', FALSE, NULL),						-- UTENTE 1
+    ('codermaster', SHA1('Java2026Secure'), 'codermaster@gmail.com', FALSE, 'pr1.jpg'),			-- UTENTE 2
+    ('devuser99', SHA1('TestPassword9'), 'dev.user@domain.org', FALSE, 'pr2.jpg'),				-- UTENTE 3
+    ('johnsmith', SHA1('SecurePass123'), 'john.smith@email.com', TRUE, 'pr3.jpg'),				-- UTENTE 4
+    ('alice2026', SHA1('SecretKey7'), 'alice.2026@workplace.net', FALSE, 'pr4.jpg'),			-- UTENTE 5
+    ('tommy99x', SHA1('TomPass55'), 'tommy99x@mail.it', FALSE, 'pr5.jpg'),						-- UTENTE 6
+    ('sarahdev', SHA1('SarahCode8'), 'sarah.dev@company.com', FALSE, 'pr6.jpg'),				-- UTENTE 7
+    ('robert88', SHA1('RobPass2026'), 'robert88@outlook.com', TRUE, 'pr7.jpg'),					-- UTENTE 8
+    ('lucabean', SHA1('JavaBean3'), 'luca.bean@libero.it', FALSE, 'pr8.jpg'),					-- UTENTE 9
+    ('mariorossi', SHA1('MarioPass1'), 'mario.rossi@yahoo.it', FALSE, 'pr9.jpg'),				-- UTENTE 10
+    ('mattone', '5ea345ab330cf29f81d8de9bf5466f508fe351e1', 'mario.rossi@example.com', FALSE, 'images/utenti/pr10.jpg'),	-- UTENTE 11			/*Password: Ab123456  */
+    ('mattoneAdmin', '5ea345ab330cf29f81d8de9bf5466f508fe351e1', 'marioAdmin.rossi@example.com', TRUE, 'default.jpg');	-- UTENTE 12 	/*Password: Ab123456  */
 
 -- Prodotti (26 giochi, dal 1 al 26) – TUTTI con ID YouTube reali/corretti
 INSERT INTO Prodotto (id, nome, descrizione, prezzo, quant_vend, sconto, images, video) VALUES
@@ -209,3 +217,132 @@ INSERT INTO Prodotto_in_evidenza (id_evidenza) VALUES
                                                    (2),  -- Red Dead Redemption 2
                                                    (8),  -- Cyberpunk 2077
                                                    (10); -- Elden Ring
+
+
+INSERT INTO dettaglio_ordini (idOrd, idUte, data_acq, totale) VALUES
+-- Utente 1 userone1 Password1
+(1, 1, '2025-01-15 10:30:00', 99.98),
+(2, 1, '2026-02-20 15:45:00', 29.99),
+(3, 1, '2026-02-20 15:45:00', 49.99),
+
+-- Utente 2 codermaster Java2026Secure
+(4, 2, '2024-01-10 09:15:00', 39.99),
+(5, 2, '2018-04-12 11:30:00', 59.99),
+
+-- Utente 3 devuser99 TestPassword9
+
+-- Utente 4 johnsmith SecurePass123
+
+(6, 4, '2019-05-18 20:15:00', 29.99), -- GTA V
+(7, 4, '2020-02-01 14:00:00', 59.99),   -- Starfield
+(8, 4, '2026-03-10 16:30:00', 129.98),  -- Zelda + ghost of Yotei
+
+-- Utente 5 alice2026 SecretKey7
+(10, 5, '2017-05-18 20:15:00', 79.99), -- cod
+
+-- Utente 6 tommy99x TomPass55
+
+-- Utente 7 sarahdev SarahCode8
+(11, 7, '2021-01-25 19:00:00', 69.99),
+
+-- Utente 8 robert88 RobPass2026
+(12, 8, '2026-04-05 12:20:00', 119.98),
+-- (14, 8, '2024-05-10 12:20:00', 59.99),
+
+-- Utente 9 lucabean JavaBean3
+(13 ,9, '2025-01-05 14:30:00', 109.98),
+-- (16,9, '2025-01-05 14:30:00', 69.99),
+
+-- Utente 10 mariorossi MarioPass1
+
+-- Utente 11 mattone
+(14, 11, '2019-04-20 21:15:00', 59.99),
+(15, 11, '2024-06-01 11:11:00', 69.99),
+(16, 11, '2024-07-01 14:30:00', 29.99),
+
+-- Utente 12 mattoneAdmin
+(17, 12, '2019-03-30 09:31:00', 69.99)
+;
+
+
+-- 2. ASSOCIAZIONE PRODOTTI AGLI ORDINI (prodotto_ordini)
+INSERT INTO prodotto_ordini (idOrdine, idProdotto, quantita, prezzo, images) VALUES
+-- Utente 1
+(1, 1, 1, 69.99, 'eafc26.jpg'),                -- EA FC 26
+(1, 4, 1, 29.99, 'dbsz.jpg'),                  -- DB: Sparking Zero
+(2, 2, 1, 29.99, 'rdd2.jpg'),                  -- RDR2
+(3, 8, 1, 49.99, 'cyberpunk.jpg'),             -- Cyberpunk 2077
+
+-- Utente 2
+(4, 3, 1, 39.99, 'tlou2.jpg'),                 -- TLOU 2
+(5, 10, 1, 59.99, 'eldenring.jpg'),            -- Elden Ring
+
+-- Utente 4
+(6, 5, 1, 29.99, 'gta.jpg'),                   -- GTA V
+(7, 12, 1, 59.99, 'starfield.jpg'),            -- Starfield
+(8, 16, 1, 69.99, 'zelda.jpg'),                -- Zelda TOTK
+(8, 20, 1, 59.99, 'goy.jpg'),                  -- Ghost of Yotei
+
+-- Utente 5
+(10, 6, 1, 79.99, 'cod7.jpg'),                 -- COD BO7
+
+-- Utente 7
+(11, 14, 1, 69.99, 'ff16.jpg'),                -- FFXVI
+
+-- Utente 8
+(12, 9, 1, 59.99, 'gowr.jpg'),                 -- GOW Ragnarok
+(12, 12, 1, 59.99, 'starfield.jpg'),           -- Starfield
+
+-- Utente 9
+(13, 23, 1, 59.99, 'gt7.jpg'),                 -- Gran Turismo 7
+(13, 24, 1, 69.99, 'mk1.jpg'),                 -- Mortal Kombat 1
+
+-- Utente 11
+(14, 17, 1, 59.99, 'bg3.jpg'),                 -- Baldur's Gate 3
+(15, 21, 1, 69.99, 'diablo4.jpg'),             -- Diablo IV
+(16, 26, 1, 29.99, 'hades2.jpg'),              -- Hades II
+
+-- Utente 12
+(17, 1, 1, 69.99, 'eafc26.jpg');               -- EA FC 26
+
+
+-- 3. INSERIMENTO NELLA LIBRERIA DELL'UTENTE (libreria)
+-- Tutti i prodotti acquistati negli ordini di cui sopra vengono sbloccati qui.
+INSERT INTO libreria (idUtente, idProdotto, nome, images, quantita) VALUES
+-- Utente 1
+(1, 1, 'EA FC 26', 'eafc26.jpg', 1),
+(1, 2, 'Red Dead Redemption 2', 'rdd2.jpg', 1),
+(1, 4, 'Dragon Ball: Sparking Zero!', 'dbsz.jpg', 1),
+(1, 8, 'Cyberpunk 2077', 'cyberpunk.jpg', 1),
+
+-- Utente 2
+(2, 3, 'The Last Of Us 2', 'tlou2.jpg', 1),
+(2, 10, 'Elden Ring', 'eldenring.jpg', 1),
+
+-- Utente 4
+(4, 5, 'Grand Theft Auto 5', 'gta.jpg', 1),
+(4, 12, 'Starfield', 'starfield.jpg', 1),
+(4, 16, 'The Legend of Zelda: Tears of the Kingdom', 'zelda.jpg', 1),
+(4, 20, 'Ghost of Yotei', 'goy.jpg', 1),
+
+-- Utente 5
+(5, 6, 'Call of Duty: Black Ops 7', 'cod7.jpg', 1),
+
+-- Utente 7
+(7, 14, 'Final Fantasy XVI', 'ff16.jpg', 1),
+
+-- Utente 8
+(8, 9, 'God of War Ragnarok', 'gowr.jpg', 1),
+(8, 12, 'Starfield', 'starfield.jpg', 1),
+
+-- Utente 9
+(9, 23, 'Gran Turismo 7', 'gt7.jpg', 1),
+(9, 24, 'Mortal Kombat 1', 'mk1.jpg', 1),
+
+-- Utente 11
+(11, 17, 'Baldur\'s Gate 3', 'bg3.jpg', 1),
+(11, 21, 'Diablo IV', 'diablo4.jpg', 1),
+(11, 26, 'Hades II', 'hades2.jpg', 1),
+
+-- Utente 12
+(12, 1, 'EA FC 26', 'eafc26.jpg', 1);
