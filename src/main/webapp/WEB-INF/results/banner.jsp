@@ -83,10 +83,10 @@
                                 <a href="AdminProdotto">Aggiungi Prodotto</a>
                                 <a href="AdminProdottiInEvidenza">Gestisci Prodotti in Evidenza</a>
                                 <a href="AdminUtenti">Utenti</a>
+                                <a href="Profilo">Profilo</a>
                             </c:if>
                             <c:if test="${!utente.admin}">
                                 <a href="Profilo">Profilo</a>
-                                <a href="Ordini">I miei ordini</a>
                             </c:if>
                             <a href="Logout">Logout</a>
                         </div>
