@@ -91,7 +91,7 @@
 
                             <span class="hid-index">
                             <li class="nav-item">
-                                <a href="#" class="accordion">Aiuto</a>
+                                <a href="#" class="accordion">AIUTO</a>
                                     <div class="dropdown-menu">
                                          <a class="dropdown-item" href="./Assistenza">Assistenza</a>
                                          <a class="dropdown-item" href="./notizie.jsp">Chi siamo</a>

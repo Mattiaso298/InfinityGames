@@ -1,4 +1,4 @@
-package Controller.GestioneCategoria;
+package Controller.GestioneAmministratore;
 
 
 import Controller.GestioneUtente.MyServletException;
@@ -18,7 +18,10 @@ import java.util.List;
 @WebServlet("/AdminCategoria")
 public class AdminCategoriaServlet extends HttpServlet {
 
-
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        doGet(request, response);
+    }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
@@ -71,12 +74,12 @@ public class AdminCategoriaServlet extends HttpServlet {
                     String nome = request.getParameter("nome");
                     if (nome != null && !nome.equals("") && descrizione != null && !descrizione.equals("")) { // modifica/aggiunta categoria
 
-                        if (!(nome.equals(""))) {
+                        if ((nome.equals(""))) {
                             throw new MyServletException("Campo nome vuoto");
                         }
 
 
-                        if (!(descrizione.equals(""))) {
+                        if ((descrizione.equals(""))) {
                             throw new MyServletException("Campo descrizione vuoto");
                         }
 

@@ -1,4 +1,4 @@
-package Controller.GestioneUtente;
+package Controller.GestioneVistaProdotto;
 
 
 import Model.*;

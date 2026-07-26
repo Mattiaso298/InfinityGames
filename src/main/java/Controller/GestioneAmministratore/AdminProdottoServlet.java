@@ -1,4 +1,4 @@
-package Controller.GestioneProdotto;
+package Controller.GestioneAmministratore;
 
 import Controller.GestioneUtente.MyServletException;
 import Model.*;
@@ -41,10 +41,7 @@ public class AdminProdottoServlet extends HttpServlet {
 
             String idstr = request.getParameter("id");
             if (idstr != null) {
-                if (request.getParameter("rimuovi") != null) {
-                    prodottoDAO.doDelete(Integer.parseInt(idstr));
-                    request.setAttribute("notifica", "Prodotto rimosso con successo.");
-                } else {
+
                     Prodotto prodotto;
                     String nome = request.getParameter("nome");
                     String descrizione = request.getParameter("descrizione");
@@ -176,7 +173,6 @@ public class AdminProdottoServlet extends HttpServlet {
                     }
 
                     request.setAttribute("prodotto", prodotto);
-                }
             }
 
             RequestDispatcher requestDispatcher = request.getRequestDispatcher("WEB-INF/results/adminprodotto.jsp");

@@ -1,4 +1,4 @@
-package Controller.GestioneProdotto;
+package Controller.GestioneVistaProdotto;
 
 import Controller.GestioneUtente.MyServletException;
 import Model.*;

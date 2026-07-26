@@ -1,6 +1,5 @@
-package Controller.GestioneProdottiInEvidenza;
+package Controller.GestioneAmministratore;
 
-import Model.CategoriaDAO;
 import Model.*;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -12,7 +11,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;

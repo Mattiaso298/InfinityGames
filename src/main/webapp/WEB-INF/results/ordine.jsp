@@ -20,13 +20,6 @@
                         </c:forEach>
                     </p>
                 </div>
-                <c:if test="${utente.admin}">
-                    <form action="AdminProdotto" method="post" enctype="multipart/form-data">
-                        <input type="hidden" name="id" value="${prodotto.id}">
-                        <input type="submit" value="Modifica">
-                        <input type="submit" name="rimuovi" value="Rimuovi">
-                    </form>
-                </c:if>
             </div>
             <div class="contain-prod">
 
